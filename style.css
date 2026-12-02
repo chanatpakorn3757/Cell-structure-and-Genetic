@@ -173,7 +173,7 @@ body {
 /* VIEWS */
 .view-container {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 14px 16px 36px;
   display: flex;
@@ -200,6 +200,7 @@ body {
 .mode-group {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .hint-badge {
@@ -212,7 +213,7 @@ body {
    ========================================= */
 .cell-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.05fr 1fr;
   gap: 16px;
   align-items: start;
 }
@@ -230,7 +231,7 @@ body {
 
 #cellCanvas {
   width: 100%;
-  max-width: 440px;
+  max-width: 470px;
   height: auto;
   cursor: pointer;
 }
@@ -244,18 +245,19 @@ body {
 .organelle-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
 .org-chip {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
-  padding: 6px 11px;
+  padding: 5px 10px;
   border-radius: 20px;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
+  transition: all 0.15s;
 }
 
 .org-chip.active {
@@ -268,8 +270,17 @@ body {
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: 16px;
-  padding: 20px;
+  padding: 18px 20px;
   box-shadow: var(--shadow-elevated);
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
 }
 
 .card-kicker {
@@ -277,24 +288,42 @@ body {
   font-size: 0.7rem;
   font-weight: bold;
   color: var(--accent);
-  margin-bottom: 4px;
+}
+
+.org-presence-pill {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
 }
 
 .info-card h2 {
-  font-size: 1.32rem;
-  margin-bottom: 4px;
-}
-
-.org-sub {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
+  font-size: 1.28rem;
   margin-bottom: 12px;
 }
 
-.info-card p {
-  font-size: 0.9rem;
-  line-height: 1.55;
-  margin-bottom: 14px;
+.detail-section {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.detail-section label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: bold;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.detail-section p {
+  font-size: 0.85rem;
+  line-height: 1.52;
+  color: var(--text-primary);
 }
 
 .org-keypoint {
@@ -303,7 +332,7 @@ body {
   padding: 10px 12px;
   border-radius: 0 8px 8px 0;
   font-size: 0.82rem;
-  line-height: 1.45;
+  line-height: 1.48;
 }
 
 /* =========================================
@@ -333,8 +362,22 @@ body {
   font-weight: bold;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  width: 230px;
+  width: 245px;
   outline: none;
+}
+
+.dna-metrics-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.76rem;
+  font-weight: bold;
 }
 
 .dna-stage {
@@ -357,7 +400,7 @@ body {
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 12px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: bold;
   color: var(--accent);
 }
@@ -399,7 +442,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   background: var(--bg-inset);
   border: 1px solid var(--border-subtle);
   padding: 6px;
@@ -409,30 +452,31 @@ body {
 
 .base-pill {
   width: 28px;
-  height: 26px;
+  height: 25px;
   border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 900;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   color: #03060c;
 }
 
-.bond-line {
-  width: 2px;
-  height: 10px;
-  background: var(--text-muted);
+.h-bond-tag {
+  font-size: 0.62rem;
+  font-weight: bold;
+  color: var(--text-secondary);
+  line-height: 1;
 }
 
 .row-tag {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   color: var(--text-muted);
 }
 
 .codon-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
   gap: 10px;
 }
 
@@ -459,7 +503,13 @@ body {
 .aa-name {
   font-size: 0.82rem;
   font-weight: bold;
-  margin-top: 4px;
+  margin-top: 3px;
+}
+
+.aa-prop {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
 }
 
 /* =========================================
@@ -514,7 +564,7 @@ body {
 
 .punnett-table {
   width: 100%;
-  max-width: 320px;
+  max-width: 330px;
   margin: 0 auto;
   border-collapse: collapse;
   font-family: 'Courier New', monospace;
@@ -523,7 +573,7 @@ body {
 .punnett-table th, .punnett-table td {
   border: 1px solid var(--border-strong);
   width: 33.3%;
-  height: 76px;
+  height: 78px;
   text-align: center;
 }
 
@@ -535,7 +585,7 @@ body {
 
 .punnett-table td {
   background: var(--bg-card);
-  font-size: 1.3rem;
+  font-size: 1.28rem;
   font-weight: 900;
 }
 
@@ -571,7 +621,7 @@ body {
 
 .ratio-val {
   font-family: 'Courier New', monospace;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: bold;
 }
 
@@ -595,7 +645,7 @@ body {
   transition: width 0.3s ease;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 780px) {
   .cell-layout, .punnett-layout {
     grid-template-columns: 1fr;
   }
