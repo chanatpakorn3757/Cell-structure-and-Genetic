@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="abyssal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SEIKO // BIO — Cell Structure & Genetics Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23040811'/%3E%3Cpath d='M32 18 C68 32, 68 68, 32 82 M68 18 C32 32, 32 68, 68 82' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cline x1='38' y1='32' x2='62' y2='32' stroke='%2338bdf8' stroke-width='4'/%3E%3Cline x1='38' y1='68' x2='62' y2='68' stroke='%2338bdf8' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="global-header">
+    <div class="brand-group">
+      <div class="brand">
+        <h1>SEIKO // BIO</h1>
+      </div>
+      <div class="app-switcher">
+        <button class="switch-tab active" id="tabCellBtn">CELL LAB</button>
+        <button class="switch-tab" id="tabDnaBtn">DNA &amp; RNA</button>
+        <button class="switch-tab" id="tabPunnettBtn">GENETICS</button>
+      </div>
+    </div>
+
+    <div class="global-controls">
+      <button class="btn" id="themeBtn" title="เปลี่ยนธีมสี">
+        <span class="theme-swatch"></span>
+        <span id="themeLabel">ABYSSAL</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================
+       VIEW 1: CELL STRUCTURE EXPLORER
+       ========================================= -->
+  <main id="cellView" class="view-container">
+    <div class="sub-toolbar">
+      <div class="mode-group">
+        <button class="btn active" id="animalCellBtn">เซลล์สัตว์ (Animal Cell)</button>
+        <button class="btn" id="plantCellBtn">เซลล์พืช (Plant Cell)</button>
+      </div>
+      <span class="hint-badge">แตะที่ออร์แกเนลล์บนภาพหรือปุ่มด้านล่างเพื่อศึกษาหน้าที่</span>
+    </div>
+
+    <div class="cell-layout">
+      <div class="canvas-panel">
+        <canvas id="cellCanvas" width="460" height="420"></canvas>
+      </div>
+
+      <div class="inspector-panel">
+        <div class="organelle-chips" id="organelleChips"></div>
+
+        <div class="info-card" id="organelleDetailCard">
+          <div class="card-kicker" id="orgCategory">ORGANELLE INSPECTOR</div>
+          <h2 id="orgTitle">นิวเคลียส (Nucleus)</h2>
+          <div class="org-sub" id="orgPresence">พบทั้งในเซลล์พืชและเซลล์สัตว์</div>
+          <p id="orgDesc">ศูนย์ควบคุมการทำงานของเซลล์และเก็บสารพันธุกรรม (DNA) ควบคุมการแบ่งเซลล์และการสังเคราะห์โปรตีน</p>
+          <div class="org-keypoint" id="orgKeypoint">จุดเด่น: มีเยื่อหุ้ม 2 ชั้น (Nuclear Envelope) พร้อมรูนิวเคลียร์ (Nuclear Pore)</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================
+       VIEW 2: DNA REPLICATION & TRANSCRIPTION
+       ========================================= -->
+  <section id="dnaView" class="view-container hidden">
+    <div class="sub-toolbar">
+      <div class="dna-input-group">
+        <label for="dnaInput">สาย DNA ต้นแบบ (3' → 5'):</label>
+        <input type="text" id="dnaInput" maxlength="18" value="TACGGCATGCAATAG" placeholder="พิมพ์เบส A, T, C, G">
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn" id="randomDnaBtn">สุ่มรหัส DNA</button>
+        <button class="btn" id="mutateDnaBtn">จำลองการกลายพันธุ์</button>
+      </div>
+    </div>
+
+    <div class="dna-stage">
+      <!-- Visual Strand Diagram -->
+      <div class="strand-card">
+        <div class="strand-header">
+          <span>สาย DNA คู่สม &amp; การถอดรหัส mRNA</span>
+          <span class="legend-inline">
+            <i class="base-dot b-A"></i>A
+            <i class="base-dot b-T"></i>T
+            <i class="base-dot b-C"></i>C
+            <i class="base-dot b-G"></i>G
+            <i class="base-dot b-U"></i>U
+          </span>
+        </div>
+        <div class="strand-scroll" id="strandVisualBox"></div>
+      </div>
+
+      <!-- Translation Result -->
+      <div class="protein-card">
+        <div class="strand-header">
+          <span>การแปลรหัสโปรตีน (Translation — อ่านทีละ 3 เบส / Codon)</span>
+          <span id="codonCountBadge" class="status-tag">5 Codons</span>
+        </div>
+        <div class="codon-grid" id="codonGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       VIEW 3: PUNNETT SQUARE (MENDELIAN GENETICS)
+       ========================================= -->
+  <section id="punnettView" class="view-container hidden">
+    <div class="sub-toolbar">
+      <div class="parent-controls">
+        <div class="parent-box">
+          <label>พ่อ (Parent 1):</label>
+          <select id="p1Select">
+            <option value="AA">AA (เด่นพันธุ์แท้)</option>
+            <option value="Aa" selected>Aa (เด่นพันธุ์ทาง)</option>
+            <option value="aa">aa (ด้อยพันธุ์แท้)</option>
+          </select>
+        </div>
+        <span class="cross-x">×</span>
+        <div class="parent-box">
+          <label>แม่ (Parent 2):</label>
+          <select id="p2Select">
+            <option value="AA">AA (เด่นพันธุ์แท้)</option>
+            <option value="Aa" selected>Aa (เด่นพันธุ์ทาง)</option>
+            <option value="aa">aa (ด้อยพันธุ์แท้)</option>
+          </select>
+        </div>
+      </div>
+      <span class="hint-badge">กฎของเมนเดล: A = ลักษณะเด่น (เช่น ต้นสูง), a = ลักษณะด้อย (เช่น ต้นเตี้ย)</span>
+    </div>
+
+    <div class="punnett-layout">
+      <div class="punnett-box">
+        <table class="punnett-table" id="punnettTable"></table>
+      </div>
+
+      <div class="ratio-card">
+        <h3>สรุปอัตราส่วนรุ่นลูก (F₁ Offspring)</h3>
+        <div class="ratio-block">
+          <label>อัตราส่วนจีโนไทป์ (Genotype Ratio)</label>
+          <div class="ratio-val" id="genoRatioText">1 AA : 2 Aa : 1 aa</div>
+        </div>
+        <div class="ratio-block">
+          <label>อัตราส่วนฟีโนไทป์ (Phenotype Ratio)</label>
+          <div class="ratio-val" id="phenoRatioText">ลักษณะเด่น 75% : ลักษณะด้อย 25%</div>
+        </div>
+        <div class="prob-bars" id="probBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
