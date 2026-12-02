@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>SEIKO // BIO — Cell Structure & Genetics Lab</title>
+  <title>SEIKO // BIO — Advanced Cell Structure & Genetics Lab</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23040811'/%3E%3Cpath d='M32 18 C68 32, 68 68, 32 82 M68 18 C32 32, 32 68, 68 82' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cline x1='38' y1='32' x2='62' y2='32' stroke='%2338bdf8' stroke-width='4'/%3E%3Cline x1='38' y1='68' x2='62' y2='68' stroke='%2338bdf8' stroke-width='4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
   </header>
 
   <!-- =========================================
-       VIEW 1: CELL STRUCTURE EXPLORER
+       VIEW 1: CELL STRUCTURE EXPLORER (13 COMPONENTS)
        ========================================= -->
   <main id="cellView" class="view-container">
     <div class="sub-toolbar">
@@ -39,23 +39,35 @@
         <button class="btn active" id="animalCellBtn">เซลล์สัตว์ (Animal Cell)</button>
         <button class="btn" id="plantCellBtn">เซลล์พืช (Plant Cell)</button>
       </div>
-      <span class="hint-badge">แตะที่ออร์แกเนลล์บนภาพหรือปุ่มด้านล่างเพื่อศึกษาหน้าที่</span>
+      <span class="hint-badge" id="cellSummaryBadge">เซลล์ยูแคริโอต (Eukaryotic Cell) • แตะออร์แกเนลล์บนภาพเพื่อเจาะลึก</span>
     </div>
 
     <div class="cell-layout">
       <div class="canvas-panel">
-        <canvas id="cellCanvas" width="460" height="420"></canvas>
+        <canvas id="cellCanvas" width="480" height="440"></canvas>
       </div>
 
       <div class="inspector-panel">
         <div class="organelle-chips" id="organelleChips"></div>
 
         <div class="info-card" id="organelleDetailCard">
-          <div class="card-kicker" id="orgCategory">ORGANELLE INSPECTOR</div>
+          <div class="card-top-row">
+            <span class="card-kicker" id="orgMembraneBadge">เยื่อหุ้ม 2 ชั้น (Double Membrane)</span>
+            <span class="org-presence-pill" id="orgPresence">พบในพืชและสัตว์</span>
+          </div>
           <h2 id="orgTitle">นิวเคลียส (Nucleus)</h2>
-          <div class="org-sub" id="orgPresence">พบทั้งในเซลล์พืชและเซลล์สัตว์</div>
-          <p id="orgDesc">ศูนย์ควบคุมการทำงานของเซลล์และเก็บสารพันธุกรรม (DNA) ควบคุมการแบ่งเซลล์และการสังเคราะห์โปรตีน</p>
-          <div class="org-keypoint" id="orgKeypoint">จุดเด่น: มีเยื่อหุ้ม 2 ชั้น (Nuclear Envelope) พร้อมรูนิวเคลียร์ (Nuclear Pore)</div>
+
+          <div class="detail-section">
+            <label>1. โครงสร้างทางกายภาพ (Structure)</label>
+            <p id="orgStructure"></p>
+          </div>
+
+          <div class="detail-section">
+            <label>2. กลไกการทำงานระดับโมเลกุล (Mechanism &amp; Function)</label>
+            <p id="orgMechanism"></p>
+          </div>
+
+          <div class="org-keypoint" id="orgClinical"></div>
         </div>
       </div>
     </div>
@@ -68,19 +80,24 @@
     <div class="sub-toolbar">
       <div class="dna-input-group">
         <label for="dnaInput">สาย DNA ต้นแบบ (3' → 5'):</label>
-        <input type="text" id="dnaInput" maxlength="18" value="TACGGCATGCAATAG" placeholder="พิมพ์เบส A, T, C, G">
+        <input type="text" id="dnaInput" maxlength="21" value="TACGGCATGCAATAG" placeholder="พิมพ์เบส A, T, C, G">
       </div>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button class="btn" id="randomDnaBtn">สุ่มรหัส DNA</button>
-        <button class="btn" id="mutateDnaBtn">จำลองการกลายพันธุ์</button>
+        <button class="btn" id="mutateDnaBtn">กลายพันธุ์ (Point Mutation)</button>
       </div>
     </div>
 
+    <div class="dna-metrics-bar">
+      <span id="dnaLengthStat">ความยาว: 15 bp</span>
+      <span id="gcContentStat">GC Content: 46.7% (พันธะไฮโดรเจนรวม: 37 พันธะ)</span>
+      <span id="stabilityStat">เสถียรภาพสายคู่: ปานกลาง</span>
+    </div>
+
     <div class="dna-stage">
-      <!-- Visual Strand Diagram -->
       <div class="strand-card">
         <div class="strand-header">
-          <span>สาย DNA คู่สม &amp; การถอดรหัส mRNA</span>
+          <span>พันธะไฮโดรเจนระหว่างคู่เบส (A=T 2 พันธะ, C≡G 3 พันธะ) &amp; mRNA</span>
           <span class="legend-inline">
             <i class="base-dot b-A"></i>A
             <i class="base-dot b-T"></i>T
@@ -92,10 +109,9 @@
         <div class="strand-scroll" id="strandVisualBox"></div>
       </div>
 
-      <!-- Translation Result -->
       <div class="protein-card">
         <div class="strand-header">
-          <span>การแปลรหัสโปรตีน (Translation — อ่านทีละ 3 เบส / Codon)</span>
+          <span>การแปลรหัสโปรตีน (Translation — อ่านทีละ 3 เบส / Codon บนไรโบโซม)</span>
           <span id="codonCountBadge" class="status-tag">5 Codons</span>
         </div>
         <div class="codon-grid" id="codonGrid"></div>
@@ -104,30 +120,36 @@
   </section>
 
   <!-- =========================================
-       VIEW 3: PUNNETT SQUARE (MENDELIAN GENETICS)
+       VIEW 3: MENDELIAN & NON-MENDELIAN GENETICS
        ========================================= -->
   <section id="punnettView" class="view-container hidden">
     <div class="sub-toolbar">
       <div class="parent-controls">
         <div class="parent-box">
-          <label>พ่อ (Parent 1):</label>
+          <label>รูปแบบการถ่ายทอด:</label>
+          <select id="inheritanceMode">
+            <option value="complete" selected>ข่มสมบูรณ์ (Complete Dominance)</option>
+            <option value="incomplete">ข่มไม่สมบูรณ์ (Incomplete Dominance)</option>
+          </select>
+        </div>
+        <div class="parent-box">
+          <label>พ่อ (P1):</label>
           <select id="p1Select">
-            <option value="AA">AA (เด่นพันธุ์แท้)</option>
-            <option value="Aa" selected>Aa (เด่นพันธุ์ทาง)</option>
-            <option value="aa">aa (ด้อยพันธุ์แท้)</option>
+            <option value="AA">AA</option>
+            <option value="Aa" selected>Aa</option>
+            <option value="aa">aa</option>
           </select>
         </div>
         <span class="cross-x">×</span>
         <div class="parent-box">
-          <label>แม่ (Parent 2):</label>
+          <label>แม่ (P2):</label>
           <select id="p2Select">
-            <option value="AA">AA (เด่นพันธุ์แท้)</option>
-            <option value="Aa" selected>Aa (เด่นพันธุ์ทาง)</option>
-            <option value="aa">aa (ด้อยพันธุ์แท้)</option>
+            <option value="AA">AA</option>
+            <option value="Aa" selected>Aa</option>
+            <option value="aa">aa</option>
           </select>
         </div>
       </div>
-      <span class="hint-badge">กฎของเมนเดล: A = ลักษณะเด่น (เช่น ต้นสูง), a = ลักษณะด้อย (เช่น ต้นเตี้ย)</span>
     </div>
 
     <div class="punnett-layout">
@@ -150,6 +172,6 @@
     </div>
   </section>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
