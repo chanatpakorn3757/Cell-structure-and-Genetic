@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   tabPunnettBtn.addEventListener('click', () => switchView('punnett'));
 
   // ==========================================
-  // 2. VIEW 1: CELL STRUCTURE EXPLORER
+  // 2. VIEW 1: ANATOMICAL CELL STRUCTURE EXPLORER
   // ==========================================
   const organellesData = [
     {
@@ -64,72 +64,72 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นิวเคลียส (Nucleus)',
       presence: 'พบทั้งในเซลล์พืชและเซลล์สัตว์',
       plantOnly: false,
-      x: 230, y: 210, r: 46,
+      x: 225, y: 195, r: 46,
       desc: 'ศูนย์ควบคุมการทำงานของเซลล์และเก็บรักษาสารพันธุกรรม (DNA) ควบคุมการแบ่งเซลล์และการแสดงออกของยีน',
-      keypoint: 'จุดเด่น: มีเยื่อหุ้ม 2 ชั้น พร้อมนิวคลีโอลัส (Nucleolus) ด้านในสำหรับสร้างไรโบโซม'
+      keypoint: 'จุดเด่น: มีเยื่อหุ้ม 2 ชั้น พร้อมรูนิวเคลียร์ (Nuclear Pore) และนิวคลีโอลัส (Nucleolus) ด้านในสำหรับสร้างไรโบโซม'
     },
     {
       id: 'mitochondria',
       name: 'ไมโทคอนเดรีย (Mitochondria)',
       presence: 'พบทั้งในเซลล์พืชและเซลล์สัตว์',
       plantOnly: false,
-      x: 135, y: 140, r: 28,
+      x: 125, y: 125, r: 32,
       desc: 'โรงไฟฟ้าของเซลล์ ทำหน้าที่สลายสารอาหารระดับเซลล์ (Cellular Respiration) เพื่อสร้างพลังงานในรูป ATP',
-      keypoint: 'จุดเด่น: มีเยื่อหุ้ม 2 ชั้นและมี DNA เป็นของตัวเอง พบมากในเซลล์กล้ามเนื้อและเซลล์ประสาท'
+      keypoint: 'จุดเด่น: มีเยื่อหุ้ม 2 ชั้น เยื่อชั้นในพับทบไปมาเรียกว่า Cristae เพื่อเพิ่มพื้นที่ผิวในการสร้างพลังงาน'
     },
     {
       id: 'er',
       name: 'ร่างแหเอนโดพลาซึม (ER)',
       presence: 'พบทั้งในเซลล์พืชและเซลล์สัตว์',
       plantOnly: false,
-      x: 295, y: 155, r: 30,
+      x: 300, y: 145, r: 36,
       desc: 'แบ่งเป็น RER (มีไรโบโซมเกาะ ทำหน้าที่สังเคราะห์โปรตีน) และ SER (สังเคราะห์ไขมันและกำจัดสารพิษ)',
-      keypoint: 'จุดเด่น: เชื่อมต่อโดยตรงกับเยื่อหุ้มนิวเคลียสเพื่อลำเลียงสารไปทั่วเซลล์'
+      keypoint: 'จุดเด่น: เป็นท่อแบนพับซ้อนเชื่อมต่อโดยตรงกับเยื่อหุ้มนิวเคลียสเพื่อลำเลียงสารไปทั่วเซลล์'
     },
     {
       id: 'golgi',
       name: 'กอลจิบอดี (Golgi Apparatus)',
       presence: 'พบทั้งในเซลล์พืชและเซลล์สัตว์',
       plantOnly: false,
-      x: 315, y: 265, r: 26,
-      desc: 'ศูนย์บรรจุและขนส่งสาร ทำหน้าที่เติมคาร์โบไฮเดรตให้โปรตีนและไขมัน แล้วบรรจุใส่ถุง Vesicle ส่งออกนอกเซลล์',
-      keypoint: 'จุดเด่น: ในเซลล์พืชทำหน้าที่สร้างสารประกอบของผนังเซลล์ด้วย'
+      x: 325, y: 265, r: 32,
+      desc: 'ศูนย์บรรจุและขนส่งสาร ทำหน้าที่ดัดแปลงโปรตีนและไขมัน แล้วบรรจุใส่ถุง Vesicle ส่งออกนอกเซลล์',
+      keypoint: 'จุดเด่น: มีลักษณะเป็นถุงแบนซ้อนกันเป็นชั้นๆ (Cisternae) และมีถุงเล็กๆ แตกตัวออกที่ปลายขอบ'
     },
     {
       id: 'ribosome',
       name: 'ไรโบโซม (Ribosome)',
       presence: 'พบในเซลล์ทุกชนิด (ทั้งยูแคริโอตและโพรแคริโอต)',
       plantOnly: false,
-      x: 155, y: 280, r: 20,
+      x: 145, y: 275, r: 24,
       desc: 'โรงงานสังเคราะห์โปรตีน ทำหน้าที่อ่านรหัสจาก mRNA เพื่อนำกรดอะมิโนมาเรียงต่อกันเป็นสายพอลิเพปไทด์',
-      keypoint: 'จุดเด่น: เป็นออร์แกเนลล์ขนาดเล็กที่ไม่มีเยื่อหุ้ม'
+      keypoint: 'จุดเด่น: ประกอบด้วยหน่วยย่อยใหญ่และหน่วยย่อยเล็ก ไม่มีเยื่อหุ้ม'
     },
     {
       id: 'chloroplast',
       name: 'คลอโรพลาสต์ (Chloroplast)',
       presence: 'พบเฉพาะในเซลล์พืชและสาหร่าย',
       plantOnly: true,
-      x: 125, y: 215, r: 30,
+      x: 118, y: 205, r: 34,
       desc: 'บรรจุสารสีเขียวคลอโรฟิลล์ ทำหน้าที่สังเคราะห์ด้วยแสง (Photosynthesis) เปลี่ยนพลังงานแสงเป็นน้ำตาลกลูโคส',
-      keypoint: 'จุดเด่น: มีเยื่อหุ้ม 2 ชั้น และมี DNA ของตัวเองเช่นเดียวกับไมโทคอนเดรีย'
+      keypoint: 'จุดเด่น: ภายในมีเยื่อไทลาคอยด์ซ้อนกันเป็นตั้งเรียกว่า กรานุม (Granum) และมี DNA ของตัวเอง'
     },
     {
       id: 'vacuole',
       name: 'แซปแวคิวโอล (Central Vacuole)',
       presence: 'พบขนาดใหญ่เด่นชัดในเซลล์พืช',
       plantOnly: true,
-      x: 225, y: 315, r: 34,
+      x: 225, y: 305, r: 44,
       desc: 'ถุงเก็บน้ำ แร่ธาตุ และสารอาหารขนาดใหญ่ ช่วยรักษาแรงดันเต่ง (Turgor Pressure) ทำให้เซลล์พืชคงรูปเต่งตึง',
-      keypoint: 'จุดเด่น: ในเซลล์พืชที่โตเต็มที่อาจกินพื้นที่มากถึง 80% ของปริมาตรเซลล์'
+      keypoint: 'จุดเด่น: ล้อมรอบด้วยเยื่อหุ้มชั้นเดียวเรียกว่า Tonoplast ในเซลล์พืชที่โตเต็มที่อาจใหญ่ถึง 80% ของเซลล์'
     },
     {
       id: 'cellwall',
       name: 'ผนังเซลล์ (Cell Wall)',
       presence: 'พบเฉพาะในเซลล์พืช (ไม่พบในเซลล์สัตว์)',
       plantOnly: true,
-      x: 230, y: 42, r: 24,
+      x: 230, y: 34, r: 26,
       desc: 'โครงสร้างแข็งแรงชั้นนอกสุดที่ห่อหุ้มเยื่อหุ้มเซลล์ ประกอบด้วยเซลลูโลส ช่วยป้องกันอันตรายและพยุงโครงสร้างพืช',
-      keypoint: 'จุดเด่น: ทำให้เซลล์พืชมีรูปร่างเป็นเหลี่ยมคงที่'
+      keypoint: 'จุดเด่น: ทำให้เซลล์พืชมีรูปร่างเป็นเหลี่ยมคงที่และมีช่องพลาสโมเดสมาตา (Plasmodesmata) เชื่อมเซลล์ข้างเคียง'
     }
   ];
 
@@ -188,73 +188,389 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('orgKeypoint').textContent = org.keypoint;
   }
 
+  // วาดภาพประกอบออร์แกเนลล์แบบสมจริง (Anatomical Rendering)
   function drawCellCanvas() {
     if (!cellCanvas) return;
+    const ctx = cellCtx;
     const w = cellCanvas.width;
     const h = cellCanvas.height;
     const cx = w / 2;
     const cy = h / 2;
-    const accent = getVarColor('--accent');
-    const cardBg = getVarColor('--bg-card');
+    const isLight = document.documentElement.getAttribute('data-theme') === 'titanium';
 
-    cellCtx.clearRect(0, 0, w, h);
+    ctx.clearRect(0, 0, w, h);
 
-    // วาดขอบเขตเซลล์ (พืช = สี่เหลี่ยมมุมมนมีผนังเซลล์, สัตว์ = วงรีเยื่อหุ้มเซลล์)
+    // 1. วาดโครงสร้างภายนอกเซลล์ (ผนังเซลล์ / เยื่อหุ้มเซลล์ / ไซโทพลาซึม)
     if (cellType === 'plant') {
-      cellCtx.strokeStyle = selectedOrgId === 'cellwall' ? '#facc15' : '#4ade80';
-      cellCtx.lineWidth = selectedOrgId === 'cellwall' ? 9 : 6;
-      cellCtx.beginPath();
-      cellCtx.roundRect(45, 30, w - 90, h - 60, 32);
-      cellCtx.stroke();
+      const isWallSel = selectedOrgId === 'cellwall';
+      // ผนังเซลล์ชั้นนอก (Cell Wall)
+      ctx.save();
+      ctx.fillStyle = isLight ? '#bbf7d0' : '#14532d';
+      ctx.strokeStyle = isWallSel ? '#facc15' : '#22c55e';
+      ctx.lineWidth = isWallSel ? 6 : 4;
+      ctx.beginPath();
+      ctx.roundRect(36, 24, w - 72, h - 48, 34);
+      ctx.fill();
+      ctx.stroke();
 
-      cellCtx.fillStyle = cardBg;
-      cellCtx.beginPath();
-      cellCtx.roundRect(54, 39, w - 108, h - 78, 26);
-      cellCtx.fill();
+      // ช่อง Plasmodesmata บนผนังเซลล์
+      ctx.strokeStyle = isLight ? '#15803d' : '#4ade80';
+      ctx.lineWidth = 3;
+      [[36, 140, 50, 140], [36, 280, 50, 280], [w - 50, 160, w - 36, 160], [w - 50, 290, w - 36, 290]].forEach(([x1, y1, x2, y2]) => {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      });
+
+      // เยื่อหุ้มเซลล์และไซโทพลาซึมชั้นใน
+      const cytoGrad = ctx.createRadialGradient(cx, cy, 30, cx, cy, 220);
+      cytoGrad.addColorStop(0, isLight ? '#ecfdf5' : '#0f291e');
+      cytoGrad.addColorStop(1, isLight ? '#d1fae5' : '#061a12');
+      ctx.fillStyle = cytoGrad;
+      ctx.strokeStyle = '#86efac';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(50, 38, w - 100, h - 76, 24);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
     } else {
-      cellCtx.fillStyle = cardBg;
-      cellCtx.strokeStyle = accent;
-      cellCtx.lineWidth = 4;
-      cellCtx.beginPath();
-      cellCtx.ellipse(cx, cy, 185, 165, 0, 0, Math.PI * 2);
-      cellCtx.fill();
-      cellCtx.stroke();
+      // เซลล์สัตว์ (รูปทรงโค้งเว้าตามธรรมชาติ + เยื่อหุ้มเซลล์ 2 ชั้น)
+      ctx.save();
+      const cytoGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, 200);
+      cytoGrad.addColorStop(0, isLight ? '#f0f9ff' : '#0c223f');
+      cytoGrad.addColorStop(1, isLight ? '#bae6fd' : '#071326');
+
+      ctx.beginPath();
+      for (let i = 0; i <= 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        const wobble = Math.sin(a * 3) * 8 + Math.cos(a * 5) * 5;
+        const rx = 188 + wobble;
+        const ry = 162 + wobble * 0.8;
+        const px = cx + Math.cos(a) * rx;
+        const py = cy + Math.sin(a) * ry;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = cytoGrad;
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = isLight ? '#0284c7' : '#38bdf8';
+      ctx.stroke();
+
+      // เยื่อหุ้มชั้นใน (Inner Leaflet)
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = isLight ? '#38bdf8' : '#7dd3fc';
+      ctx.stroke();
+      ctx.restore();
     }
 
-    // วาดออร์แกเนลล์แต่ละตัว
-    organellesData.forEach(org => {
-      if (cellType === 'animal' && org.plantOnly) return;
-      if (org.id === 'cellwall') return;
+    // จุดเม็ดสารในไซโทพลาซึม (Cytosol texture)
+    ctx.save();
+    ctx.fillStyle = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.08)';
+    for (let i = 0; i < 35; i++) {
+      const rx = 85 + ((i * 73) % (w - 170));
+      const ry = 70 + ((i * 97) % (h - 140));
+      ctx.beginPath();
+      ctx.arc(rx, ry, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
 
-      const isSelected = org.id === selectedOrgId;
-      cellCtx.save();
-      cellCtx.beginPath();
-      cellCtx.arc(org.x, org.y, org.r, 0, Math.PI * 2);
+    // 2. วาดแซปแวคิวโอล (Central Vacuole) ก่อนเพื่อให้ซ้อนอยู่ด้านล่างอย่างสวยงาม
+    if (cellType === 'plant') {
+      const vac = organellesData.find(o => o.id === 'vacuole');
+      drawVacuole(ctx, vac.x, vac.y, selectedOrgId === 'vacuole');
+    }
 
-      if (org.id === 'nucleus') cellCtx.fillStyle = '#38bdf8';
-      else if (org.id === 'mitochondria') cellCtx.fillStyle = '#f87171';
-      else if (org.id === 'chloroplast') cellCtx.fillStyle = '#4ade80';
-      else if (org.id === 'vacuole') cellCtx.fillStyle = '#22d3ee';
-      else if (org.id === 'er') cellCtx.fillStyle = '#a78bfa';
-      else if (org.id === 'golgi') cellCtx.fillStyle = '#fbbf24';
-      else cellCtx.fillStyle = '#f472b6';
+    // 3. วาดร่างแหเอนโดพลาซึม (ER) รอบนิวเคลียส
+    const er = organellesData.find(o => o.id === 'er');
+    drawER(ctx, er.x, er.y, selectedOrgId === 'er');
 
-      cellCtx.globalAlpha = isSelected ? 0.92 : 0.45;
-      cellCtx.fill();
+    // 4. วาดนิวเคลียส (Nucleus)
+    const nuc = organellesData.find(o => o.id === 'nucleus');
+    drawNucleus(ctx, nuc.x, nuc.y, selectedOrgId === 'nucleus');
 
-      cellCtx.globalAlpha = 1;
-      cellCtx.lineWidth = isSelected ? 3.5 : 1.5;
-      cellCtx.strokeStyle = isSelected ? '#ffffff' : accent;
-      cellCtx.stroke();
+    // 5. วาดไมโทคอนเดรีย (Mitochondria)
+    const mito = organellesData.find(o => o.id === 'mitochondria');
+    drawMitochondria(ctx, mito.x, mito.y, -0.45, selectedOrgId === 'mitochondria');
 
-      // ชื่อย่อบนออร์แกเนลล์
-      cellCtx.fillStyle = '#03060c';
-      cellCtx.font = 'bold 11px sans-serif';
-      cellCtx.textAlign = 'center';
-      cellCtx.textBaseline = 'middle';
-      cellCtx.fillText(org.name.split(' ')[0], org.x, org.y);
-      cellCtx.restore();
+    // 6. วาดคลอโรพลาสต์ (Chloroplast - เฉพาะพืช)
+    if (cellType === 'plant') {
+      const chloro = organellesData.find(o => o.id === 'chloroplast');
+      drawChloroplast(ctx, chloro.x, chloro.y, 0.35, selectedOrgId === 'chloroplast');
+    }
+
+    // 7. วาดกอลจิบอดี (Golgi Apparatus)
+    const golgi = organellesData.find(o => o.id === 'golgi');
+    drawGolgi(ctx, golgi.x, golgi.y, selectedOrgId === 'golgi');
+
+    // 8. วาดไรโบโซม (Ribosomes)
+    const ribo = organellesData.find(o => o.id === 'ribosome');
+    drawRibosomes(ctx, ribo.x, ribo.y, selectedOrgId === 'ribosome');
+
+    // ป้ายกำกับออร์แกเนลล์ที่กำลังเลือกอยู่
+    const activeOrg = organellesData.find(o => o.id === selectedOrgId);
+    if (activeOrg) {
+      drawCalloutLabel(ctx, activeOrg.x, activeOrg.y - activeOrg.r - 8, activeOrg.name.split(' ')[0]);
+    }
+  }
+
+  function applyHighlightGlow(ctx, isSelected) {
+    if (isSelected) {
+      ctx.shadowColor = '#facc15';
+      ctx.shadowBlur = 18;
+    }
+  }
+
+  function drawNucleus(ctx, x, y, isSel) {
+    ctx.save();
+    applyHighlightGlow(ctx, isSel);
+    // เยื่อหุ้มนิวเคลียสชั้นนอก
+    const grad = ctx.createRadialGradient(x - 10, y - 10, 6, x, y, 44);
+    grad.addColorStop(0, '#818cf8');
+    grad.addColorStop(1, '#312e81');
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = isSel ? '#facc15' : '#a5b4fc';
+    ctx.lineWidth = isSel ? 3.5 : 2.5;
+    ctx.beginPath();
+    ctx.arc(x, y, 42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // รูนิวเคลียร์ (Nuclear Pores)
+    ctx.setLineDash([7, 4]);
+    ctx.strokeStyle = '#e0e7ff';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(x, y, 36, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // เส้นใยโครมาทิน (Chromatin)
+    ctx.strokeStyle = 'rgba(224, 231, 255, 0.35)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x - 22, y - 12);
+    ctx.bezierCurveTo(x - 5, y - 28, x + 15, y - 5, x + 22, y - 16);
+    ctx.moveTo(x - 20, y + 14);
+    ctx.bezierCurveTo(x, y + 26, x + 12, y + 5, x + 24, y + 15);
+    ctx.stroke();
+
+    // นิวคลีโอลัส (Nucleolus)
+    const nucGrad = ctx.createRadialGradient(x - 3, y - 3, 2, x, y, 14);
+    nucGrad.addColorStop(0, '#f472b6');
+    nucGrad.addColorStop(1, '#831843');
+    ctx.fillStyle = nucGrad;
+    ctx.beginPath();
+    ctx.arc(x, y, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawMitochondria(ctx, x, y, angle, isSel) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    applyHighlightGlow(ctx, isSel);
+
+    // เยื่อหุ้มชั้นนอกรูปแคปซูล
+    const grad = ctx.createLinearGradient(-34, -18, 34, 18);
+    grad.addColorStop(0, '#f97316');
+    grad.addColorStop(1, '#9a3412');
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = isSel ? '#facc15' : '#fdba74';
+    ctx.lineWidth = isSel ? 3 : 2;
+    ctx.beginPath();
+    ctx.roundRect(-34, -17, 68, 34, 17);
+    ctx.fill();
+    ctx.stroke();
+
+    // เยื่อหุ้มชั้นในพับทบเป็นรอยหยัก (Cristae)
+    ctx.fillStyle = '#fef3c7';
+    ctx.strokeStyle = '#ea580c';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(-25, 0);
+    ctx.lineTo(-20, -10);
+    ctx.lineTo(-14, 2);
+    ctx.lineTo(-8, -11);
+    ctx.lineTo(-2, 3);
+    ctx.lineTo(4, -11);
+    ctx.lineTo(10, 2);
+    ctx.lineTo(16, -10);
+    ctx.lineTo(24, 0);
+    ctx.lineTo(16, 10);
+    ctx.lineTo(10, -2);
+    ctx.lineTo(4, 11);
+    ctx.lineTo(-2, -3);
+    ctx.lineTo(-8, 11);
+    ctx.lineTo(-14, -2);
+    ctx.lineTo(-20, 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawChloroplast(ctx, x, y, angle, isSel) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    applyHighlightGlow(ctx, isSel);
+
+    // เยื่อหุ้ม 2 ชั้นสีเขียวสด
+    const grad = ctx.createLinearGradient(-34, -20, 34, 20);
+    grad.addColorStop(0, '#22c55e');
+    grad.addColorStop(1, '#14532d');
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = isSel ? '#facc15' : '#86efac';
+    ctx.lineWidth = isSel ? 3 : 2;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 35, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // เชื่อมระหว่างตั้ง (Stroma Lamellae)
+    ctx.strokeStyle = '#bbf7d0';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-16, -2);
+    ctx.lineTo(16, 2);
+    ctx.moveTo(-16, 4);
+    ctx.lineTo(16, -4);
+    ctx.stroke();
+
+    // ตั้งเหรียญไทลาคอยด์ (Grana) 3 ตั้ง
+    [-16, 0, 16].forEach((gx, idx) => {
+      const discs = idx === 1 ? 4 : 3;
+      for (let d = 0; d < discs; d++) {
+        const dy = -6 + d * 4.2;
+        ctx.fillStyle = '#4ade80';
+        ctx.strokeStyle = '#064e3b';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(gx, dy, 6.5, 2.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
     });
+
+    ctx.restore();
+  }
+
+  function drawER(ctx, x, y, isSel) {
+    ctx.save();
+    applyHighlightGlow(ctx, isSel);
+    ctx.strokeStyle = isSel ? '#facc15' : '#c084fc';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+
+    // วาดท่อพับทบซ้อนกัน 3 ชั้นโค้งโอบนิวเคลียส
+    for (let i = 0; i < 3; i++) {
+      const off = i * 9;
+      ctx.beginPath();
+      ctx.moveTo(x - 24 + off * 0.4, y - 28 + off);
+      ctx.bezierCurveTo(x + 12 + off, y - 34 + off, x + 28 + off, y + 6 + off, x - 12 + off * 0.5, y + 26 + off * 0.4);
+      ctx.stroke();
+
+      // จุดไรโบโซมเกาะบน RER
+      ctx.fillStyle = '#fef08a';
+      for (let t = 0.2; t <= 0.8; t += 0.3) {
+        ctx.beginPath();
+        ctx.arc(x - 10 + off + t * 22, y - 20 + off + t * 32, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawGolgi(ctx, x, y, isSel) {
+    ctx.save();
+    applyHighlightGlow(ctx, isSel);
+    ctx.strokeStyle = isSel ? '#facc15' : '#fbbf24';
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = 'round';
+
+    // ถุงแบน Cisternae โค้งซ้อนกัน 4 ชั้น
+    for (let i = 0; i < 4; i++) {
+      const dy = -15 + i * 10;
+      const span = 22 - Math.abs(1.5 - i) * 3;
+      ctx.beginPath();
+      ctx.moveTo(x - span, y + dy - 4);
+      ctx.quadraticCurveTo(x, y + dy + 6, x + span, y + dy - 4);
+      ctx.stroke();
+    }
+
+    // ถุง Vesicles แตกตัวออกรอบๆ
+    ctx.fillStyle = '#fde047';
+    [[x - 27, y - 8], [x + 28, y + 4], [x + 22, y + 18]].forEach(([vx, vy]) => {
+      ctx.beginPath();
+      ctx.arc(vx, vy, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawVacuole(ctx, x, y, isSel) {
+    ctx.save();
+    applyHighlightGlow(ctx, isSel);
+    const grad = ctx.createRadialGradient(x - 12, y - 10, 8, x, y, 52);
+    grad.addColorStop(0, 'rgba(165, 243, 252, 0.55)');
+    grad.addColorStop(1, 'rgba(6, 182, 212, 0.28)');
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = isSel ? '#facc15' : '#22d3ee';
+    ctx.lineWidth = isSel ? 3.5 : 2;
+    ctx.beginPath();
+    ctx.ellipse(x, y, 54, 36, -0.08, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawRibosomes(ctx, x, y, isSel) {
+    ctx.save();
+    applyHighlightGlow(ctx, isSel);
+    const points = [
+      [x - 10, y - 6], [x + 6, y - 8], [x - 2, y + 4], [x + 12, y + 7], [x - 14, y + 9]
+    ];
+    points.forEach(([rx, ry]) => {
+      // หน่วยย่อยใหญ่และหน่วยย่อยเล็กประกบกัน
+      ctx.fillStyle = isSel ? '#facc15' : '#f472b6';
+      ctx.beginPath();
+      ctx.arc(rx, ry, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fbcfe8';
+      ctx.beginPath();
+      ctx.arc(rx + 2.5, ry - 2.5, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawCalloutLabel(ctx, x, y, text) {
+    ctx.save();
+    ctx.font = 'bold 11px sans-serif';
+    const textW = ctx.measureText(text).width + 16;
+    const boxY = Math.max(12, y - 12);
+
+    ctx.fillStyle = 'rgba(3, 7, 18, 0.88)';
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(x - textW / 2, boxY, textW, 22, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#facc15';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, boxY + 11);
+    ctx.restore();
   }
 
   cellCanvas.addEventListener('pointerdown', (e) => {
@@ -266,7 +582,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     for (const org of organellesData) {
       if (cellType === 'animal' && org.plantOnly) continue;
-      if (Math.hypot(px - org.x, py - org.y) <= org.r + 6) {
+      if (Math.hypot(px - org.x, py - org.y) <= org.r + 8) {
         selectedOrgId = org.id;
         renderOrganelleChips();
         updateOrganelleInspector();
@@ -342,7 +658,6 @@ document.addEventListener('DOMContentLoaded', () => {
     strandVisualBox.innerHTML = '';
     strandVisualBox.appendChild(colsDiv);
 
-    // แปลรหัสทีละ 3 เบส (Codon)
     codonGrid.innerHTML = '';
     const triplets = mrnaStr.match(/.{1,3}/g) || [];
     codonCountBadge.textContent = `${triplets.length} Codons`;
@@ -365,8 +680,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('randomDnaBtn').addEventListener('click', () => {
     const bases = ['A', 'T', 'C', 'G'];
-    const stops = ['ATT', 'ATC', 'ACT']; // รหัสหยุดเมื่อแปลงเป็น UAA, UAG, UGA
-    let seq = 'TAC'; // เริ่มต้นด้วย AUG (Met)
+    const stops = ['ATT', 'ATC', 'ACT'];
+    let seq = 'TAC';
     for (let i = 0; i < 9; i++) {
       seq += bases[Math.floor(Math.random() * 4)];
     }
@@ -399,7 +714,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const probBars = document.getElementById('probBars');
 
   function formatGenotype(g1, g2) {
-    return [g1, g2].sort().join(''); // ให้ 'A' ขึ้นก่อน 'a' เสมอ
+    return [g1, g2].sort().join('');
   }
 
   function updatePunnett() {
